@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>🎸 밴드 취향 퀴즈</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --card: #151923;
+        --muted: #8a93a6;
+        --text: #e6e9f2;
+        --primary: #6ea8fe;
+        --accent: #b693ff;
+        --ok: #70e000;
+        --warn: #ffd166;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #0b0d12, #121623);
+        color: var(--text);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Pretendard,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 32px auto;
+        padding: 0 16px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 28px;
+        letter-spacing: 0.3px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .card {
+        background: radial-gradient(
+            1200px 400px at 10% -20%,
+            rgba(110, 168, 254, 0.12),
+            transparent
+          ),
+          radial-gradient(
+            1200px 400px at 110% -20%,
+            rgba(182, 147, 255, 0.12),
+            transparent
+          ),
+          var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+
+      .question {
+        margin: 10px 0 6px;
+        font-weight: 700;
+      }
+      .opt {
+        display: block;
+        margin: 8px 0;
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: border 0.2s, background 0.2s;
+      }
+      .opt:hover {
+        border-color: rgba(110, 168, 254, 0.5);
+        background: rgba(110, 168, 254, 0.06);
+      }
+      .opt input {
+        margin-right: 8px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 18px 0 6px;
+      }
+      button {
+        border: 0;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .primary {
+        background: var(--primary);
+        color: #00122a;
+      }
+      .ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .result {
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 14px;
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.04);
+        display: none;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-right: 8px;
+      }
+      .punk {
+        background: rgba(255, 71, 87, 0.15);
+        color: #ff4757;
+        border: 1px solid rgba(255, 71, 87, 0.4);
+      }
+      .pop {
+        background: rgba(255, 214, 102, 0.15);
+        color: #ffd166;
+        border: 1px solid rgba(255, 214, 102, 0.4);
+      }
+      .metal {
+        background: rgba(112, 224, 0, 0.15);
+        color: #70e000;
+        border: 1px solid rgba(112, 224, 0, 0.35);
+      }
+      .indie {
+        background: rgba(182, 147, 255, 0.15);
+        color: #b693ff;
+        border: 1px solid rgba(182, 147, 255, 0.35);
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        margin: 22px 0;
+      }
+      .small {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 8px;
+      }
+
+      /* Mobile tweaks */
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>🎸 밴드 취향 퀴즈</h1>
+        <div class="sub">
+          선택지를 고르면 당신의 밴드 취향 유형을 알려드려요.
+        </div>
+      </header>
+
+      <form id="quizForm">
+        <!-- Q1 -->
+        <div class="card">
+          <div class="question">Q1. 공연 분위기에서 가장 설레는 순간은?</div>
+          <label class="opt"
+            ><input type="radio" name="q1" value="A" data-tags="punk" />조명이
+            꺼지고 첫 드럼 비트</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q1" value="B" data-tags="pop" />모두가
+            떼창하는 순간</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q1" value="C" data-tags="metal" />기타
+            솔로로 분위기를 뒤집을 때</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q1" value="D" data-tags="indie" />앵콜
+            무대가 시작될 때</label
+          >
+        </div>
+
+        <!-- Q2 -->
+        <div class="card">
+          <div class="question">Q2. 밴드에서 가장 먼저 귀에 들어오는 건?</div>
+          <label class="opt"
+            ><input type="radio" name="q2" value="A" data-tags="pop" />보컬
+            목소리</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q2" value="B" data-tags="metal" />기타
+            리프/솔로</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q2" value="C" data-tags="punk" />드럼
+            비트</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q2" value="D" data-tags="indie" />베이스
+            그루브</label
+          >
+        </div>
+
+        <!-- Q3 -->
+        <div class="card">
+          <div class="question">Q3. 가사에서 가장 끌리는 분위기는?</div>
+          <label class="opt"
+            ><input type="radio" name="q3" value="A" data-tags="pop" />사랑
+            이야기</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q3"
+              value="B"
+              data-tags="punk"
+            />청춘·우정 같은 에너지</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q3" value="C" data-tags="metal" />사회
+            비판·메시지</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q3"
+              value="D"
+              data-tags="indie"
+            />몽환적·감성적인 분위기</label
+          >
+        </div>
+
+        <!-- Q4 -->
+        <div class="card">
+          <div class="question">Q4. 평소에 더 끌리는 밴드 스타일은?</div>
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q4"
+              value="A"
+              data-tags="punk"
+            />펑크·락처럼 에너지 넘치는 스타일</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q4"
+              value="B"
+              data-tags="indie"
+            />인디·포크처럼 따뜻하고 잔잔한 스타일</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q4"
+              value="C"
+              data-tags="metal"
+            />메탈·하드락처럼 강렬한 스타일</label
+          >
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q4"
+              value="D"
+              data-tags="pop"
+            />팝락·시티팝처럼 세련된 스타일</label
+          >
+        </div>
+
+        <!-- Q5 -->
+        <div class="card">
+          <div class="question">Q5. 밴드 음악을 들을 때 이상적인 상황은?</div>
+          <label class="opt"
+            ><input
+              type="radio"
+              name="q5"
+              value="A"
+              data-tags="punk,metal"
+            />공연장에서 뛰고 흔들며 듣기</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q5" value="B" data-tags="indie" />밤에
+            이어폰 끼고 감성에 젖기</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q5" value="C" data-tags="pop" />친구랑
+            노래방에서 떼창하기</label
+          >
+          <label class="opt"
+            ><input type="radio" name="q5" value="D" data-tags="indie" />혼자
+            작업할 때 배경음악으로 깔기</label
+          >
+        </div>
+
+        <div class="actions">
+          <button type="button" class="primary" id="submitBtn">
+            결과 확인
+          </button>
+          <button type="reset" class="ghost" id="resetBtn">초기화</button>
+        </div>
+
+        <div class="small">※ 모든 문항에 답해야 결과가 계산됩니다.</div>
+      </form>
+
+      <div class="result" id="resultBox">
+        <div id="badges" style="margin-bottom: 8px"></div>
+        <div
+          id="resultTitle"
+          style="font-weight: 800; font-size: 18px; margin-bottom: 6px"
+        ></div>
+        <div id="resultDesc" style="color: var(--muted)"></div>
+      </div>
+
+      <footer>© 밴드 취향 퀴즈 • 간단한 HTML 파일 하나로 실행됩니다.</footer>
+    </div>
+
+    <script>
+      const submitBtn = document.getElementById("submitBtn");
+      const resultBox = document.getElementById("resultBox");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultDesc = document.getElementById("resultDesc");
+      const badges = document.getElementById("badges");
+
+      const LABELS = {
+        punk: {
+          name: "🔥 에너지형 (펑크/락)",
+          desc: "빠르고 직설적인 리듬, 라이브의 폭발력을 사랑하는 타입.",
+          cls: "punk",
+        },
+        pop: {
+          name: "🎤 대중형 (팝락/발라드)",
+          desc: "멜로디가 귀에 착 붙고 함께 부르기 좋은 노래를 선호.",
+          cls: "pop",
+        },
+        metal: {
+          name: "⚡ 강렬형 (메탈/하드락)",
+          desc: "파워풀한 연주·파괴력 있는 퍼포먼스를 즐김.",
+          cls: "metal",
+        },
+        indie: {
+          name: "🌙 감성형 (인디/포크)",
+          desc: "잔잔하고 몽환적인 분위기, 가사와 감정을 중시.",
+          cls: "indie",
+        },
+      };
+
+      function calc() {
+        const counts = {punk: 0, pop: 0, metal: 0, indie: 0};
+        for (let i = 1; i <= 5; i++) {
+          const sel = document.querySelector(`input[name=q${i}]:checked`);
+          if (!sel) return null; // unanswered
+          const tags = sel.dataset.tags.split(",").map((s) => s.trim());
+          for (const t of tags) counts[t]++;
+        }
+        return counts;
+      }
+
+      function render(counts) {
+        // sort by score desc
+        const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const topScore = entries[0][1];
+        const tops = entries.filter(([_, v]) => v === topScore).map(([k]) => k);
+
+        // Badges
+        badges.innerHTML = tops
+          .map(
+            (k) =>
+              `<span class="badge ${LABELS[k].cls}">${LABELS[k].name}</span>`
+          )
+          .join("");
+
+        // Title & Desc
+        let title =
+          tops.length === 1
+            ? `${LABELS[tops[0]].name} 취향!`
+            : `${tops
+                .map((k) => LABELS[k].name.split(" ")[0])
+                .join(" & ")} 복합 취향!`;
+
+        // Compose description with all winners
+        const desc = tops
+          .map((k) => `• <b>${LABELS[k].name}</b> — ${LABELS[k].desc}`)
+          .join("<br>");
+
+        resultTitle.innerHTML = title;
+        resultDesc.innerHTML =
+          desc +
+          '<br><br><span style="font-size:12px;color:#8a93a6">(동점이면 복합 취향으로 표시됩니다)</span>';
+        resultBox.style.display = "block";
+        resultBox.scrollIntoView({behavior: "smooth", block: "center"});
+      }
+
+      submitBtn.addEventListener("click", () => {
+        const counts = calc();
+        if (!counts) {
+          alert("모든 문항에 답해주세요!");
+          return;
+        }
+        render(counts);
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        resultBox.style.display = "none";
+        badges.innerHTML = "";
+        resultTitle.innerHTML = "";
+        resultDesc.innerHTML = "";
+        window.scrollTo({top: 0, behavior: "smooth"});
+      });
+    </script>
+  </body>
+</html>
